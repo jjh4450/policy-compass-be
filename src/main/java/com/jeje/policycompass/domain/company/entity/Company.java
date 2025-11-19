@@ -17,7 +17,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "ENTERPRISE")
+@Table(name = "COMPANY")
 //@SQLDelete(sql = "UPDATE ENTERPRISE SET is_deleted = true WHERE TBLKEY = ?")
 //@Where(clause = "is_deleted = false")
 public class Company extends UuidBaseEntity {
