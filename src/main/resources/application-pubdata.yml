@@ -1,0 +1,12 @@
+pubdata:
+  key: ${PUBD_KEY:abcd}
+
+  geo:
+    base-url: https://apis.data.go.kr/1741000/StanReginCd
+
+  kstartup:
+    base-url: https://apis.data.go.kr/B552735/kisedKstartupService01
+
+  msit-business-notice:
+    base-url: http://apis.data.go.kr/1721000/msitannouncementinfo/businessAnnouncMentList
+

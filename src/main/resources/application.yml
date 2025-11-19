@@ -5,6 +5,7 @@ spring:
   config:
     import:
       - classpath:application-aws.yml
+      - classpath:application-pubdata.yml
 
   application:
     name:
