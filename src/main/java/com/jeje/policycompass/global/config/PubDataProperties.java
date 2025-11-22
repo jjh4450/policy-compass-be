@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 public class PubDataProperties {
 
     private final Geo geo = new Geo();
-    private final Kstartup cognito = new Kstartup();
+    private final Kstartup kstartup = new Kstartup();
     private final MsitBusinessNotice msitBusinessNotice = new MsitBusinessNotice();
     private String key;
 
