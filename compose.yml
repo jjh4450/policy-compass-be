@@ -1,16 +1,20 @@
 services:
-  mysql:
-    image: mysql:latest
-    container_name: mysql_policycompass
+  oracle:
+    image: gvenzl/oracle-free:latest
+    container_name: oracle_policycompass
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DB}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
+      APP_USER: ${ORACLE_USER}
+      APP_USER_PASSWORD: ${ORACLE_PASSWORD}
     ports:
-      - "${MYSQL_PORT}:3306"
-#    volumes:
-#      - mysql_data:/var/lib/mysql
+      - "${ORACLE_PORT:-1521}:1521"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "sqlplus", "-S", "system/${ORACLE_PASSWORD}@localhost:1521/FREEPDB1", "exit"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
 
-#volumes:
-#  mysql_data:
+volumes:
+  oracle_data:
