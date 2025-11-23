@@ -28,3 +28,8 @@ spring:
             model: gemini-2.5-flash
             temperature: 0.0
             response-mime-type: application/json
+        embedding:
+          api-key: ${GOOGLE_GENAI_API_KEY}
+          text:
+            options:
+              model: text-embedding-004

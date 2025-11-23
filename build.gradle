@@ -43,6 +43,7 @@ dependencies {
     //AI
     implementation platform("org.springframework.ai:spring-ai-bom:1.1.0-M4")
     implementation 'org.springframework.ai:spring-ai-starter-model-google-genai'
+    implementation 'org.springframework.ai:spring-ai-starter-model-google-genai-embedding'
 
     // swagger
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9'
