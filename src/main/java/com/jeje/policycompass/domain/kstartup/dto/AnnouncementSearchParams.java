@@ -10,11 +10,11 @@ public record AnnouncementSearchParams(
 
         /** 페이지 번호 (기본값 1) */
         @Builder.Default
-        int page,
+        Integer  page,
 
         /** 페이지당 결과 수 (기본값 10) */
         @Builder.Default
-        int perPage,
+        Integer perPage,
 
         /** 통합 공고 여부 (Y/N) */
         String intgPbancYn,
@@ -60,5 +60,15 @@ public record AnnouncementSearchParams(
         // 기본값 처리
         if (page == 0) page = 1;
         if (perPage == 0) perPage = 10;
+    }
+
+    /**
+     * 기본값이 설정된 빌더를 반환합니다.
+     * page=1, perPage=10으로 초기화됩니다.
+     */
+    public static AnnouncementSearchParamsBuilder builder() {
+        return new AnnouncementSearchParamsBuilder()
+                .page(1)
+                .perPage(10);
     }
 }

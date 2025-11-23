@@ -8,5 +8,5 @@ pubdata:
     base-url: https://apis.data.go.kr/B552735/kisedKstartupService01
 
   msit-business-notice:
-    base-url: http://apis.data.go.kr/1721000/msitannouncementinfo/businessAnnouncMentList
+    base-url: http://apis.data.go.kr/1721000/msitannouncementinfo
 

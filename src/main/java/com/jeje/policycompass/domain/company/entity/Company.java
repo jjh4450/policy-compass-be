@@ -86,7 +86,7 @@ public class Company extends UuidBaseEntity {
         this.revenueAmount = revenueAmount;
     }
 
-    public void updateRevenueAmount(String revenueAmount){
-        this.revenueAmount = new BigDecimal(revenueAmount);
-    }
+//    public void updateRevenueAmount(String revenueAmount){
+//        this.revenueAmount = new BigDecimal(revenueAmount);
+//    }
 }

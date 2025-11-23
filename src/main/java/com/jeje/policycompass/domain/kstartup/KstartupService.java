@@ -55,30 +55,30 @@ public class KstartupService {
     private URI buildUri(UriBuilder uriBuilder, AnnouncementSearchParams params) {
         uriBuilder.path("/getAnnouncementInformation01")
                 .queryParam("serviceKey", pubDataProperties.getKey())
-                .queryParam("returnType", params.returnType() != null ? params.getReturnType() : "json");
+                .queryParam("returnType", "json");
 
         // 기본 페이징 파라미터
-        if (params.getPage() != null) {
-            uriBuilder.queryParam("page", params.getPage());
+        if (params.page() != null) {
+            uriBuilder.queryParam("page", params.page());
         }
-        if (params.getPerPage() != null) {
-            uriBuilder.queryParam("perPage", params.getPerPage());
+        if (params.perPage() != null) {
+            uriBuilder.queryParam("perPage", params.perPage());
         }
 
         // 조건 파라미터들 (선택적으로 추가)
-        addQueryParamIfPresent(uriBuilder, "cond[intg_pbanc_yn::EQ]", params.getIntgPbancYn());
-        addQueryParamIfPresent(uriBuilder, "cond[intg_pbanc_biz_nm::LIKE]", params.getIntgPbancBizNm());
-        addQueryParamIfPresent(uriBuilder, "cond[biz_pbanc_nm::LIKE]", params.getBizPbancNm());
-        addQueryParamIfPresent(uriBuilder, "cond[supt_biz_clsfc::LIKE]", params.getSuptBizClsfc());
-        addQueryParamIfPresent(uriBuilder, "cond[aply_trgt_ctnt::LIKE]", params.getAplyTrgtCtnt());
-        addQueryParamIfPresent(uriBuilder, "cond[supt_regin::LIKE]", params.getSuptRegin());
-        addQueryParamIfPresent(uriBuilder, "cond[pbanc_rcpt_bgng_dt::GTE]", params.getPbancRcptBgngDt());
-        addQueryParamIfPresent(uriBuilder, "cond[pbanc_rcpt_end_dt::LTE]", params.getPbancRcptEndDt());
-        addQueryParamIfPresent(uriBuilder, "cond[aply_trgt::LIKE]", params.getAplyTrgt());
-        addQueryParamIfPresent(uriBuilder, "cond[biz_enyy::LIKE]", params.getBizEnyy());
-        addQueryParamIfPresent(uriBuilder, "cond[biz_trgt_age::LIKE]", params.getBizTrgtAge());
-        addQueryParamIfPresent(uriBuilder, "cond[prfn_matr::LIKE]", params.getPrfnMatr());
-        addQueryParamIfPresent(uriBuilder, "cond[rcrt_prgs_yn::EQ]", params.getRcrtPrgsYn());
+        addQueryParamIfPresent(uriBuilder, "cond[intg_pbanc_yn::EQ]", params.intgPbancYn());
+        addQueryParamIfPresent(uriBuilder, "cond[intg_pbanc_biz_nm::LIKE]", params.intgPbancBizNm());
+        addQueryParamIfPresent(uriBuilder, "cond[biz_pbanc_nm::LIKE]", params.bizPbancNm());
+        addQueryParamIfPresent(uriBuilder, "cond[supt_biz_clsfc::LIKE]", params.suptBizClsfc());
+        addQueryParamIfPresent(uriBuilder, "cond[aply_trgt_ctnt::LIKE]", params.aplyTrgtCtnt());
+        addQueryParamIfPresent(uriBuilder, "cond[supt_regin::LIKE]", params.suptRegin());
+        addQueryParamIfPresent(uriBuilder, "cond[pbanc_rcpt_bgng_dt::GTE]", params.pbancRcptBgngDt());
+        addQueryParamIfPresent(uriBuilder, "cond[pbanc_rcpt_end_dt::LTE]", params.pbancRcptEndDt());
+        addQueryParamIfPresent(uriBuilder, "cond[aply_trgt::LIKE]", params.aplyTrgt());
+        addQueryParamIfPresent(uriBuilder, "cond[biz_enyy::LIKE]", params.bizEnyy());
+        addQueryParamIfPresent(uriBuilder, "cond[biz_trgt_age::LIKE]", params.bizTrgtAge());
+        addQueryParamIfPresent(uriBuilder, "cond[prfn_matr::LIKE]", params.prfnMatr());
+        addQueryParamIfPresent(uriBuilder, "cond[rcrt_prgs_yn::EQ]", params.rcrtPrgsYn());
 
         return uriBuilder.build();
     }

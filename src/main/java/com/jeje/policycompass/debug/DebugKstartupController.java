@@ -2,6 +2,7 @@ package com.jeje.policycompass.debug;
 
 import com.jeje.policycompass.domain.kstartup.KstartupService;
 import com.jeje.policycompass.domain.kstartup.dto.AnnouncementResponse;
+import com.jeje.policycompass.domain.kstartup.dto.AnnouncementSearchParams;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
@@ -31,14 +32,17 @@ public class DebugKstartupController {
             @RequestParam(required = false) String businessYear,
             @RequestParam(required = false) String progressYN
     ) {
-        return startupAnnouncementService.getAnnouncements(
-                page,
-                perPage,
-                bizName,
-                region,
-                applyTarget,
-                businessYear,
-                progressYN
-        );
+
+        AnnouncementSearchParams params = AnnouncementSearchParams.builder()
+                .page(page)
+                .perPage(perPage)
+                .bizPbancNm(bizName)
+                .suptRegin(region)
+                .aplyTrgt(applyTarget)
+                .bizEnyy(businessYear)
+                .rcrtPrgsYn(progressYN)
+                .build();
+
+        return startupAnnouncementService.getAnnouncements(params);
     }
 }
