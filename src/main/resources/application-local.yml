@@ -16,3 +16,15 @@ spring:
         format_sql: true
         default_batch_fetch_size: 100
     database-platform: org.hibernate.dialect.MySQL8Dialect
+
+  ai:
+    model:
+      chat: google-genai
+    google:
+      genai:
+        api-key: ${GOOGLE_GENAI_API_KEY}  # 환경변수로 빼는 거 추천
+        chat:
+          options:
+            model: gemini-2.5-flash
+            temperature: 0.0
+            response-mime-type: application/json

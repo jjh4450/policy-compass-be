@@ -2,7 +2,6 @@ package com.jeje.policycompass.domain.policy;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import dev.langchain4j.agent.tool.Tool;
 import lombok.Getter;
 
 import java.util.Arrays;
@@ -49,17 +48,5 @@ public enum ProjectField {
     @JsonValue
     public String toValue() {
         return this.displayName;
-    }
-
-    /**
-     * ProjectField Enum의 모든 값 목록을 문자열 배열로 반환한다.
-     *
-     * @return Enum 이름 목록
-     */
-    @Tool("지원 분야 Enum 목록을 반환한다.")
-    public String[] getProjectFieldList() {
-        return Arrays.stream(ProjectField.values())
-                .map(ProjectField::name)
-                .toArray(String[]::new);
     }
 }

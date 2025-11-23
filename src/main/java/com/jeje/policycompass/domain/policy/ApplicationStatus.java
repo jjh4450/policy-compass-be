@@ -1,9 +1,6 @@
 package com.jeje.policycompass.domain.policy;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import dev.langchain4j.agent.tool.Tool;
-import jakarta.persistence.AttributeConverter;
-import jakarta.persistence.Converter;
 import lombok.Getter;
 
 import java.util.Arrays;

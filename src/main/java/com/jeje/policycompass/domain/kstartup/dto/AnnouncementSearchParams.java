@@ -8,12 +8,9 @@ import lombok.Builder;
 @Builder
 public record AnnouncementSearchParams(
 
-        /** 페이지 번호 (기본값 1) */
-        @Builder.Default
         Integer  page,
 
         /** 페이지당 결과 수 (기본값 10) */
-        @Builder.Default
         Integer perPage,
 
         /** 통합 공고 여부 (Y/N) */
