@@ -1,4 +1,4 @@
-package com.jeje.policycompass.domain.MsitBusines.dto;
+package com.jeje.policycompass.domain.msitBusines.dto;
 
 import java.util.List;
 

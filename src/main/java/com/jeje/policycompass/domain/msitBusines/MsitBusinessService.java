@@ -1,6 +1,6 @@
-package com.jeje.policycompass.domain.MsitBusines;
+package com.jeje.policycompass.domain.msitBusines;
 
-import com.jeje.policycompass.domain.MsitBusines.dto.MsitAnnouncementResponse;
+import com.jeje.policycompass.domain.msitBusines.dto.MsitAnnouncementResponse;
 import com.jeje.policycompass.global.config.PubDataProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;
