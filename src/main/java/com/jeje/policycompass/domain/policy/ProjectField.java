@@ -49,4 +49,15 @@ public enum ProjectField {
     public String toValue() {
         return this.displayName;
     }
+
+    /**
+     * 전체 ProjectField를 토큰 효율이 가장 좋은 compact key-value 포맷으로 변환합니다.
+     * 예: "RND=기술개발(R&D);COMM=사업화;START=창업·투자;..."
+     */
+    public static String compactDisplayMap() {
+        return Arrays.stream(values())
+                .map(f -> f.name() + "=" + f.getDisplayName())
+                .reduce((a, b) -> a + ";" + b)
+                .orElse("");
+    }
 }

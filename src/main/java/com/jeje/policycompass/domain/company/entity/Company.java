@@ -29,7 +29,7 @@ public class Company extends UuidBaseEntity {
     private String bizRegNo;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "COMPANY_SIZE", columnDefinition = "varchar(20)")
+    @Column(name = "COMPANY_SIZE", columnDefinition = "VARCHAR2(20 CHAR)")
     private CompanySize companySize;
 
     @ElementCollection
@@ -38,11 +38,11 @@ public class Company extends UuidBaseEntity {
             joinColumns = @JoinColumn(name = "company_id")
     )
     @Enumerated(EnumType.STRING)
-    @Column(name = "REGION", columnDefinition = "varchar(20)")
+    @Column(name = "REGION", columnDefinition = "VARCHAR2(20 CHAR)")
     private List<Region> region;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "SECTOR_CODE", columnDefinition = "varchar(20)")
+    @Column(name = "SECTOR_CODE", columnDefinition = "VARCHAR2(20 CHAR)")
     private BusinessSector businessSector;
 
     @Column(name = "ESTABLISHED_DATE")

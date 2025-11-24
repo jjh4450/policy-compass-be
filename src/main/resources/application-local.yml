@@ -20,7 +20,9 @@ spring:
 
   ai:
     model:
-      chat: google-genai
+#      chat: google-genai
+       chat: ollama
+       embedding: google-genai
     google:
       genai:
         api-key: ${GOOGLE_GENAI_API_KEY}  # 환경변수로 빼는 거 추천
@@ -34,3 +36,7 @@ spring:
           text:
             options:
               model: text-embedding-004
+    ollama:
+      chat:
+        options:
+          model: gemma3:latest

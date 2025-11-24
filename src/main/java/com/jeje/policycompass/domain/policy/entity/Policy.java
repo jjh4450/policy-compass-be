@@ -3,15 +3,24 @@ package com.jeje.policycompass.domain.policy.entity;
 import com.jeje.policycompass.domain.policy.ApplicationStatus;
 import com.jeje.policycompass.domain.policy.ProjectField;
 import com.jeje.policycompass.global.common.UuidBaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Array;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+import org.springframework.data.domain.Vector;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Getter
+@Entity
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Policy extends UuidBaseEntity {
     @Column(name = "PROJECT_NAME", nullable = false)
     private String projectName;
@@ -32,14 +41,15 @@ public class Policy extends UuidBaseEntity {
     private LocalDate projectEndDate;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "APPLICATION_STATUS", columnDefinition = "varchar(20)")
+    @Column(name = "APPLICATION_STATUS", columnDefinition = "VARCHAR2(20 CHAR)")
     private ApplicationStatus applicationStatus;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "FIELD_CODE", columnDefinition = "varchar(20)")
+    @Column(name = "FIELD_CODE", columnDefinition = "VARCHAR2(20 CHAR)")
     private ProjectField projectField;
 
-    @Column(name = "DESCRIPTION", columnDefinition = "TEXT")
+    @Lob
+    @Column(name = "DESCRIPTION", columnDefinition = "CLOB")
     private String description;
 
     @Column(name = "APPLICATION_URL")
