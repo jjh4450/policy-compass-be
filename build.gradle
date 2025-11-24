@@ -33,6 +33,7 @@ dependencies {
     annotationProcessor 'org.projectlombok:lombok'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.security:spring-security-test'
+    implementation 'org.hibernate.orm:hibernate-vector:6.6.33.Final'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     // JWT

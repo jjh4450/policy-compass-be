@@ -52,6 +52,11 @@ public class Policy extends UuidBaseEntity {
     @Column(name = "DESCRIPTION", columnDefinition = "CLOB")
     private String description;
 
+    @Column(name = "the_embedding")
+    @JdbcTypeCode(SqlTypes.VECTOR)
+    @Array(length = 768) // 벡터 차원
+    private float[] embedding;
+
     @Column(name = "APPLICATION_URL")
     private String applicationUrl;
 

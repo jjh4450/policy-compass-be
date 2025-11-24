@@ -7,12 +7,18 @@ import com.jeje.policycompass.domain.policy.ProjectField;
 import com.jeje.policycompass.domain.policy.entity.Policy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.embedding.EmbeddingRequest;
+import org.springframework.ai.embedding.EmbeddingResponse;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.domain.Vector;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 
 @Slf4j
 @Component
@@ -20,6 +26,10 @@ import java.time.format.DateTimeParseException;
 public class KStartupPolicyMapper {
 
     private final PolicyAnalysisService analysisService;
+
+    @Qualifier("googleGenAiTextEmbedding")
+    private final EmbeddingModel embeddingModel;
+
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMdd");
 
     public Policy toEntity(AnnouncementItem item) {
@@ -48,6 +58,8 @@ public class KStartupPolicyMapper {
         // 4. Description 구성 (벡터 검색 최적화를 위한 구조화)
         String optimizedDescription = buildDescription(aiResult, item.pbanc_ctnt());
 
+        float[] embeddingVector = createEmbedding(optimizedDescription);
+
         ApplicationStatus status = determineStatus(item.rcrt_prgs_yn(), startDate, endDate);
 
         return Policy.builder()
@@ -60,10 +72,24 @@ public class KStartupPolicyMapper {
                 .applicationStatus(status)
                 .projectField(field)
                 .description(optimizedDescription) // AI가 정제한 설명
+                .embedding(embeddingVector)
                 .applicationUrl(resolveUrl(item))
                 .budgetAmount(BigDecimal.ZERO)
                 .sourceApi("K-STARTUP")
                 .build();
+    }
+
+    private float[] createEmbedding(String text) {
+        try {
+            EmbeddingResponse response = embeddingModel.call(
+                    new EmbeddingRequest(List.of(text), null)
+            );
+
+            return response.getResults().getFirst().getOutput();
+        } catch (Exception e) {
+            log.error("임베딩 생성 실패!", e);
+            return new float[1536]; // fallback
+        }
     }
 
     /**
