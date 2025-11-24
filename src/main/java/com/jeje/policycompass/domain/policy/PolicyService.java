@@ -6,8 +6,9 @@ import com.jeje.policycompass.domain.policy.infrastructure.PolicyRepository;
 import com.jeje.policycompass.global.response.GeneralException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
 import java.util.UUID;
 
 @Service

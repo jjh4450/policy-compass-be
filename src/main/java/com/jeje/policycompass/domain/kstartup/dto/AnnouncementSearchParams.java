@@ -8,7 +8,7 @@ import lombok.Builder;
 @Builder
 public record AnnouncementSearchParams(
 
-        Integer  page,
+        Integer page,
 
         /** 페이지당 결과 수 (기본값 10) */
         Integer perPage,

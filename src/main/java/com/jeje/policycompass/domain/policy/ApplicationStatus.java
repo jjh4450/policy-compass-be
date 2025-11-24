@@ -1,4 +1,5 @@
 package com.jeje.policycompass.domain.policy;
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import lombok.Getter;

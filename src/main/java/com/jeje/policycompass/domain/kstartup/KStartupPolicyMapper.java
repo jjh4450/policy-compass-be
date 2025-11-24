@@ -11,7 +11,6 @@ import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;
 import org.springframework.ai.embedding.EmbeddingResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.data.domain.Vector;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -25,12 +24,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class KStartupPolicyMapper {
 
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMdd");
     private final PolicyAnalysisService analysisService;
-
     @Qualifier("googleGenAiTextEmbedding")
     private final EmbeddingModel embeddingModel;
-
-    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMdd");
 
     public Policy toEntity(AnnouncementItem item) {
         // 1. 날짜 파싱
@@ -124,7 +121,10 @@ public class KStartupPolicyMapper {
 
     private ApplicationStatus determineStatus(String statusStr, LocalDate start, LocalDate end) {
         if (statusStr != null && !statusStr.isBlank()) {
-            try { return ApplicationStatus.fromDisplayName(statusStr); } catch (Exception ignored) {}
+            try {
+                return ApplicationStatus.fromDisplayName(statusStr);
+            } catch (Exception ignored) {
+            }
         }
         LocalDate now = LocalDate.now();
         if (end != null && now.isAfter(end)) return ApplicationStatus.CLOSED;

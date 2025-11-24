@@ -24,10 +24,9 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class PubDataWebClientConfig {
 
-    private final PubDataProperties properties;
-
     private static final int CONNECT_TIMEOUT = 5000;
     private static final int READ_TIMEOUT = 10000;
+    private final PubDataProperties properties;
 
     @Bean
     @Qualifier("geoWebClient")

@@ -1,7 +1,5 @@
 package com.jeje.policycompass.domain.kstartup.dto;
 
-import java.time.LocalDate;
-
 public record AnnouncementItem(
         String rcrt_prgs_yn,
         String aply_trgt,
@@ -31,4 +29,5 @@ public record AnnouncementItem(
         String aply_mthd_etc_istc,
         String aply_excl_trgt_ctnt,
         String pbanc_sn
-) {}
+) {
+}

@@ -4,8 +4,7 @@ import com.jeje.policycompass.global.response.ErrorCode;
 import org.springframework.http.HttpStatus;
 
 public enum CompanyErrorCode implements ErrorCode {
-    COMPANY_NOT_FOUND(5001, "해당 회사를 찾을 수 없습니다", HttpStatus.NOT_FOUND)
-    ;
+    COMPANY_NOT_FOUND(5001, "해당 회사를 찾을 수 없습니다", HttpStatus.NOT_FOUND);
 
     private final Integer code;
     private final String message;

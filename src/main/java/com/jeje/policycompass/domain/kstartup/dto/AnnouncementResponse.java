@@ -9,4 +9,5 @@ public record AnnouncementResponse(
         int page,
         int perPage,
         int totalCount
-) {}
+) {
+}

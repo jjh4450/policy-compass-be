@@ -15,35 +15,23 @@ public class PolicyAnalysisService {
         this.chatClient = builder.build();
     }
 
-    /**
-     * AI 분석 결과 DTO
-     * - fieldCode: Enum 매핑용 코드
-     * - summary: 정책 핵심 내용 요약
-     * - targetAnalysis: 신청 대상 및 조건 상세 분석
-     */
-    public record AnalysisResult(
-            String fieldCode,
-            String summary,
-            String targetAnalysis
-    ) {}
-
     public AnalysisResult analyze(String title, String category, String content,
                                   String targetStr, String targetAge, String targetContent) {
 
         // 입력 데이터 조합 (토큰 절약 및 문맥 제공)
         String combinedInput = String.format("""
-                [기본 정보]
-                - 제목: %s
-                - 카테고리: %s
-                
-                [지원 대상 원문]
-                - 대상: %s
-                - 연령: %s
-                - 상세 조건: %s
-                
-                [사업 내용 원문(일부)]
-                %s
-                """,
+                        [기본 정보]
+                        - 제목: %s
+                        - 카테고리: %s
+                        
+                        [지원 대상 원문]
+                        - 대상: %s
+                        - 연령: %s
+                        - 상세 조건: %s
+                        
+                        [사업 내용 원문(일부)]
+                        %s
+                        """,
                 title, category,
                 targetStr, targetAge, targetContent,
                 (content != null && content.length() > 1000) ? content.substring(0, 1000) + "..." : content
@@ -52,7 +40,7 @@ public class PolicyAnalysisService {
         String systemPrompt = String.format("""
                 너는 '스타트업 정책 데이터 분석가'이자 '검색 엔진 최적화(SEO) 전문가'야.
                 주어진 정보를 바탕으로 다음 3가지를 분석하여 **반드시 JSON**으로 반환해.
-
+                
                 1. **fieldCode**: 아래 목록 중 가장 적합한 코드 1개
                    (%s)
                 
@@ -61,7 +49,7 @@ public class PolicyAnalysisService {
                 
                 3. **targetAnalysis**: 누가 지원할 수 있는지 명확하게 분석.
                    (업력, 지역, 연령, 제외 대상 등을 포함하여 사용자가 '나에게 맞는 정책인가?'를 판단할 수 있게 서술)
-
+                
                 [JSON 응답 예시]
                 {
                   "fieldCode": "RND",
@@ -86,5 +74,18 @@ public class PolicyAnalysisService {
                     "대상 분석 실패 (원문 참조)"
             );
         }
+    }
+
+    /**
+     * AI 분석 결과 DTO
+     * - fieldCode: Enum 매핑용 코드
+     * - summary: 정책 핵심 내용 요약
+     * - targetAnalysis: 신청 대상 및 조건 상세 분석
+     */
+    public record AnalysisResult(
+            String fieldCode,
+            String summary,
+            String targetAnalysis
+    ) {
     }
 }

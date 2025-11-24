@@ -12,4 +12,5 @@ public record MsitAnnouncementResponse(
         int pageNo,
         int totalCount,
         List<MsitAnnouncementItem> items
-) {}
+) {
+}

@@ -5,7 +5,10 @@ import com.jeje.policycompass.domain.company.CompanySize;
 import com.jeje.policycompass.domain.region.Region;
 import com.jeje.policycompass.global.common.UuidBaseEntity;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -54,19 +57,19 @@ public class Company extends UuidBaseEntity {
     @Column(name = "REVENUE_AMOUNT", precision = 15, scale = 2)
     private BigDecimal revenueAmount;
 
-    public void updateName(String name){
+    public void updateName(String name) {
         this.name = name;
     }
 
-    public void updateCompanySize(CompanySize companySize){
+    public void updateCompanySize(CompanySize companySize) {
         this.companySize = companySize;
     }
 
-    public void updateBizRegNo(String bizRegNo){
+    public void updateBizRegNo(String bizRegNo) {
         this.bizRegNo = bizRegNo;
     }
 
-    public void updateRegion(List<Region> region){
+    public void updateRegion(List<Region> region) {
         if (this.region == null) {
             this.region = new ArrayList<>();
         }
@@ -74,15 +77,15 @@ public class Company extends UuidBaseEntity {
         this.region.addAll(region);
     }
 
-    public void updateEmployeesCount(Integer employeesCount){
+    public void updateEmployeesCount(Integer employeesCount) {
         this.employeesCount = employeesCount;
     }
 
-    public void updateBusinessSector(BusinessSector businessSector){
+    public void updateBusinessSector(BusinessSector businessSector) {
         this.businessSector = businessSector;
     }
 
-    public void updateRevenueAmount(BigDecimal revenueAmount){
+    public void updateRevenueAmount(BigDecimal revenueAmount) {
         this.revenueAmount = revenueAmount;
     }
 

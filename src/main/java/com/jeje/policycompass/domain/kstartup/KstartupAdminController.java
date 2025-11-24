@@ -1,6 +1,5 @@
 package com.jeje.policycompass.domain.kstartup;
 
-import com.jeje.policycompass.domain.kstartup.KstartupService;
 import com.jeje.policycompass.global.response.ApiResponseForm;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

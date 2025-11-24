@@ -12,4 +12,5 @@ public record MsitAnnouncementItem(
         String pressDt,
         String fileName,
         String fileUrl
-) {}
+) {
+}

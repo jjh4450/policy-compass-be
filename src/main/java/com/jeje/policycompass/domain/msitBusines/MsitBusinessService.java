@@ -18,7 +18,7 @@ public class MsitBusinessService {
     /**
      * MSIT 공고 목록 조회 서비스
      *
-     * @param pageNo 페이지 번호
+     * @param pageNo    페이지 번호
      * @param numOfRows 페이지 당 데이터 수
      * @return MSIT 공고 응답 Mono
      */
