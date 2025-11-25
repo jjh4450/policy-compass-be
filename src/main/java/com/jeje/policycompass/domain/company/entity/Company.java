@@ -9,6 +9,9 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Array;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -32,7 +35,7 @@ public class Company extends UuidBaseEntity {
     private String bizRegNo;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "COMPANY_SIZE", columnDefinition = "VARCHAR2(20 CHAR)")
+    @Column(name = "COMPANY_SIZE", columnDefinition = "VARCHAR2(30 CHAR)")
     private CompanySize companySize;
 
     @ElementCollection
@@ -41,11 +44,11 @@ public class Company extends UuidBaseEntity {
             joinColumns = @JoinColumn(name = "company_id")
     )
     @Enumerated(EnumType.STRING)
-    @Column(name = "REGION", columnDefinition = "VARCHAR2(20 CHAR)")
+    @Column(name = "REGION", columnDefinition = "VARCHAR2(30 CHAR)")
     private List<Region> region;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "SECTOR_CODE", columnDefinition = "VARCHAR2(20 CHAR)")
+    @Column(name = "SECTOR_CODE", columnDefinition = "VARCHAR2(30 CHAR)")
     private BusinessSector businessSector;
 
     @Column(name = "ESTABLISHED_DATE")
@@ -56,6 +59,15 @@ public class Company extends UuidBaseEntity {
 
     @Column(name = "REVENUE_AMOUNT", precision = 15, scale = 2)
     private BigDecimal revenueAmount;
+
+    @Lob
+    @Column(name = "DESCRIPTION", columnDefinition = "CLOB")
+    private String description;
+
+    @Column(name = "EMBEDDING")
+    @JdbcTypeCode(SqlTypes.VECTOR)
+    @Array(length = 768) // 벡터 차원
+    private float[] embedding;
 
     public void updateName(String name) {
         this.name = name;
@@ -87,6 +99,14 @@ public class Company extends UuidBaseEntity {
 
     public void updateRevenueAmount(BigDecimal revenueAmount) {
         this.revenueAmount = revenueAmount;
+    }
+
+    public void updateDescription(String description) {
+        this.description = description;
+    }
+
+    public void updateEmbedding(float[] embedding) {
+        this.embedding = embedding;
     }
 
 //    public void updateRevenueAmount(String revenueAmount){

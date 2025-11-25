@@ -40,11 +40,11 @@ public class Policy extends UuidBaseEntity {
     private LocalDate projectEndDate;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "APPLICATION_STATUS", columnDefinition = "VARCHAR2(20 CHAR)")
+    @Column(name = "APPLICATION_STATUS", columnDefinition = "VARCHAR2(30 CHAR)")
     private ApplicationStatus applicationStatus;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "FIELD_CODE", columnDefinition = "VARCHAR2(20 CHAR)")
+    @Column(name = "FIELD_CODE", columnDefinition = "VARCHAR2(30 CHAR)")
     private ProjectField projectField;
 
     @Lob

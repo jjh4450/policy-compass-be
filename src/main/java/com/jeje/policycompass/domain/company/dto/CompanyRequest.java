@@ -21,7 +21,7 @@ public record CompanyRequest(
         Integer employeesCount,
         BigDecimal revenueAmount
 ) {
-    public Company toEntity() {
+    public Company toEntity(String description, float[] embedding) {
         return Company.builder()
                 .name(this.name)
                 .bizRegNo(this.bizRegNo)
@@ -31,6 +31,8 @@ public record CompanyRequest(
                 .establishedDate(this.establishedDate)
                 .employeesCount(this.employeesCount)
                 .revenueAmount(this.revenueAmount)
+                .description(description)
+                .embedding(embedding)
                 .build();
     }
 }

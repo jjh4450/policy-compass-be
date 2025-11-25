@@ -56,29 +56,30 @@ public class SecurityConfig {
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         // 공개 인증 API (명시적 나열)
-                        .requestMatchers(
-                                "/api/auth/register",
-                                "/api/auth/login",
-                                "/api/auth/check-email",
-                                "/api/auth/check-nickname",
-                                "/api/auth/send-verification-code",
-                                "/api/auth/verify-code"
-                        ).permitAll()
-                        // 유저 초기화 확인용
-                        .requestMatchers("/api/auth/isinit").authenticated()
-                        // CORS preflight 안정성
-                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        // 그 외 보호
-                        .anyRequest().access(initManager)
-                )
-                .oauth2ResourceServer(oauth -> oauth
-                        .jwt(jwt -> jwt
-                                .decoder(jwtDecoder)
-                                .jwtAuthenticationConverter(jwtAuthConverter)
-                        )
-                ).exceptionHandling(ex -> ex
-                        .accessDeniedHandler(deniedHandler)
+//                        .requestMatchers(
+//                                "/api/auth/register",
+//                                "/api/auth/login",
+//                                "/api/auth/check-email",
+//                                "/api/auth/check-nickname",
+//                                "/api/auth/send-verification-code",
+//                                "/api/auth/verify-code"
+//                        ).permitAll()
+//                        // 유저 초기화 확인용
+//                        .requestMatchers("/api/auth/isinit").authenticated()
+//                        // CORS preflight 안정성
+//                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+//                        // 그 외 보호
+//                        .anyRequest().access(initManager)
+                                .anyRequest().permitAll()
                 );
+//                .oauth2ResourceServer(oauth -> oauth
+//                        .jwt(jwt -> jwt
+//                                .decoder(jwtDecoder)
+//                                .jwtAuthenticationConverter(jwtAuthConverter)
+//                        )
+//                ).exceptionHandling(ex -> ex
+//                        .accessDeniedHandler(deniedHandler)
+//                );
 
         return http.build();
     }
@@ -159,11 +160,12 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
         // 운영 환경에 맞게 구체적으로 나열
         config.setAllowedOrigins(List.of(
-                "https://www.achiva.kr/",
+                "http://localhost:5173/",
+                "http://localhost:4173/",
                 "https://container-service-1.wffkggdq3jc9m.ap-northeast-2.cs.amazonlightsail.com",
                 "http://localhost:8081",
                 "http://localhost:3000",
-                "http://localhost:8080" // 개발용
+                "http://localhost:8080"
         ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));

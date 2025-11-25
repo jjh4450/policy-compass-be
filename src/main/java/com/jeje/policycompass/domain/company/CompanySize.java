@@ -36,4 +36,5 @@ public enum CompanySize {
     public String getDescription() {
         return description;
     }
+
 }
